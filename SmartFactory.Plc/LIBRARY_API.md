@@ -15,8 +15,8 @@
 ## 2. Cấu hình & Factory (`PlcConnectionConfig.cs`, `PlcDriverFactory.cs`)
 - **`PlcConnectionConfig`**: POCO chứa 14 tham số (`ID`, `PLCName`, `ConnectionType`, `PLCType`, `IP_PLC`, `Port_PLC`, `StationNo`, `ComPort`, `BaudRate`, `DataBits`, `Parity`, `StopBits`, `TimeoutMs`, `ExtraParam`).
 - **`PlcDriverFactory.Create(PlcConnectionConfig config, Action<string> onLog = null)`**: Khởi tạo 7 giao thức:
-  1. `MC_Protocol` (`McProtocolDriver` — MC 3E/4E qua TCP, nhận `ExtraParam` = `MC3E`/`MC4E` & `TimeoutMs`)
-  2. `MC_Protocol_UDP` (`McProtocolUdpDriver` — MC 3E/4E qua UDP, hỗ trợ probe xác thực kết nối, `MC3E`/`MC4E`, `TimeoutMs`)
+  1. `MC_Protocol` (`McProtocolDriver` — MC 3E/4E qua TCP, đọc đúng chiều dài gói chống cắt mảnh, hỗ trợ `MC3E`/`MC4E`/`MC3E_ASCII`/`MC4E_ASCII` & `TimeoutMs`, tự tính `CPU Monitoring Timer`)
+  2. `MC_Protocol_UDP` (`McProtocolUdpDriver` — MC 3E/4E qua UDP, không khóa cứng source port, tắt `SIO_UDP_CONNRESET`, thăm dò chuẩn `Batch Read 0x0401`, hỗ trợ `MC3E`/`MC4E`/`MC3E_ASCII`/`MC4E_ASCII` & `TimeoutMs`)
   3. `Mitsubishi_1E` (`Mitsubishi1EDriver`)
   4. `Modbus_TCP` (`ModbusTcpDriver`)
   5. `FX_Serial` (`FxSerialDriver`)
@@ -24,4 +24,4 @@
   7. `MX_Component` (`MxComponentDriver`)
 
 ## 3. Driver MC cấp thấp (`Drivers\MC Protocol\`)
-- `MC_Protocol`, `McProtocolTcp`, `McProtocolUdpDriver`, `Support_Convert` (chuyển đổi `int[]` ↔ `string`/`Int32`/`Float32`/`Float64`).
+- `McProtocolCodec` (bộ đóng gói/giải mã chuẩn Mitsubishi SH-080008 cho 3E/4E Binary & ASCII dùng chung TCP + UDP), `McProtocolDriver`, `McProtocolUdpDriver`, cùng lớp tương thích legacy `MC_Protocol`, `McProtocolTcp`, `Support_Convert`.

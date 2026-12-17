@@ -78,7 +78,7 @@ namespace SmartFactory.Plc
                 default:
                     int portMc = config.Port_PLC > 0 ? config.Port_PLC : 5000;
                     string tcpFrame = string.IsNullOrWhiteSpace(config.ExtraParam) ? "MC3E" : config.ExtraParam.Trim();
-                    return new McProtocolDriver(ip, portMc, tcpFrame, timeoutMs);
+                    return new McProtocolDriver(ip, portMc, tcpFrame, timeoutMs, onLog);
             }
         }
 

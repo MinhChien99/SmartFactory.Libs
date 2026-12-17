@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="Drivers\FX Serial\FxSerialDriver.cs" />
     <Compile Include="Drivers\MC Protocol\MC_Protocol.cs" />
+    <Compile Include="Drivers\MC Protocol\McProtocolCodec.cs" />
     <Compile Include="Drivers\MC Protocol\McProtocolDriver.cs" />
     <Compile Include="Drivers\MC Protocol\McProtocolTcp.cs" />
     <Compile Include="Drivers\MC Protocol\McProtocolUdpDriver.cs" />
